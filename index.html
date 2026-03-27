@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>PizzaTech🚀</title>
+        <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/3595/3595455.png">
+        <link rel="stylesheet" href="style.css">
+        <source src="media/video.mp4" type="video/mp4">
+    </head>
+
+    <body>
+        <header>
+            <h1>🍕 PizzaTech Startup FNI 🚀</h1>
+        </header>
+
+        <nav class="navbar">
+            <a href="#inicio" onclick="sonido()">🏠 Inicio</a>
+            <a href="#menu" onclick="sonido()">🍕 Menú</a>
+            <a href="#Panel de Ventas" onclick="sonido()">📊 Panel de ventas</a>
+            <a href="#Horario de Atención " onclick="sonido()">🗓️ Horario de Atención</a>
+        </nav>
+
+        <div class="container">
+            <!--botones de menu-->
+            <section id="inicio">
+                <h2>Bienvenido a PizzaTech 🍕</h2>
+            </section>
+            <section id="menu">
+                <h2>Nuestro Menú 🍕</h2>
+            </section>
+            <section id="Grafica de Ventas">
+                <h2>Panel de Ventas 📊</h2>
+            </section>
+            <section id="Horario de Atención">
+                <h2>Horario de Atención 🗓️ </h2>
+            </section>
+            <!-- PIZZAS -->
+             <section class="pizzas">
+                <h2>🔥 Menú 🍕</h2>
+                <div class="pizzas-grid">
+                    <div class="pizza">
+                        <h3>🍕 Pepperoni</h3>
+                        <button onclick="addCarrito('Pepperoni',30)">Comprar</button>
+                    </div>
+                    <div class="pizza">
+                        <h3>🍍 Hawaiana</h3>
+                        <button onclick="addCarrito('Hawaiana',25)">Comprar</button>
+                    </div>
+                </div>
+            </section>
+            <!-- DASHBOARD -->
+             <section class="dashboard">
+
+                <div class="card">
+                    <h3>📊 Ventas en Tiempo Real</h3>
+                    <input id="producto" placeholder="Pizza (Ej: Pepperoni)">
+                    <input id="cantidad" type="number" placeholder="Cantidad">
+                    <button onclick="registrarVenta()">Registrar Venta 💸</button>
+                
+                </div>
+
+                <div class="card">
+                    <h3>📈 Gráfico</h3>
+                    <canvas id="grafico"></canvas>
+                </div>
+            </section>
+            <!-- CARRITO -->
+             <section class="card">
+                <h3>🛒 Carrito</h3>
+                <ul id="carrito"></ul>
+                <p>Total: <span id="total">0</span> Bs</p>
+            </section>
+            <!-- 💱 CONVERSOR PRO -->
+             <section class="card conversor">
+                <h3>💱 Conversor USD → Bs</h3>
+                <input type="number" id="usd" placeholder="Ingrese dólares $">
+                <button onclick="convertir()">Convertir 💸</button>
+                <h2 id="total">Total: 0 Bs 💰</h2>
+            </section>
+            <!-- Horarios -->
+             <section class="horarios">
+                <h3>Estado actual: <span id="estadoNow"></span></h3>
+                <h2>⏰ Horarios de Atención</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>📅 Día</th>
+                            <th>🕒 Horario</th>
+                            <th>🔥 Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Lunes</td>
+                            <td>18:00 - 23:00</td>
+                            <td class="abierto">Abierto</td>
+                        </tr>
+                        <tr>
+                            <td>Martes</td>
+                            <td>18:00 - 23:00</td>
+                            <td class="abierto">Abierto</td>
+                        </tr>
+                        <tr>
+                            <td>Miércoles</td>
+                            <td>18:00 - 23:00</td>
+                            <td class="abierto">Abierto</td>
+                        </tr>
+                        <tr>
+                            <td>Jueves</td>
+                            <td>18:00 - 23:00</td>
+                            <td class="abierto">Abierto</td>
+                        </tr>
+                        <tr>
+                            <td>Viernes</td>
+                            <td>18:00 - 01:00</td>
+                            <td class="abierto">Abierto</td>
+                        </tr>
+                        <tr>
+                            <td>Sábado</td>
+                            <td>18:00 - 01:00</td>
+                            <td class="abierto">Abierto</td>
+                        </tr>
+                        <tr>
+                            <td>Domingo</td>
+                            <td>Cerrado</td>
+                            <td class="cerrado">Cerrado</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+<!-- Video -->
+ 
+ <div class="video-box">
+    <h2>🍕 Preparación de nuestras pizzas</h2>
+
+    <video controls autoplay muted loop width="400">
+        <source src="video.mp4" type="video/mp4">
+    </video>
+
+    <br><br>
+    <button onclick="playVideo()">▶️ Reproducir</button>
+</div>
+<!-- ubicacion -->
+         <section class="ubicacion">
+            <h2>📍 Nuestra Ubicación</h2>
+            <iframe 
+            src="https://www.google.com/maps?q=-17.9901613,-67.1352782&hl=es&z=17&output=embed"
+            width="100%" 
+            height="400" 
+            style="border:0; border-radius:10px;" 
+            allowfullscreen="" 
+            loading="lazy">
+        </iframe>
+        <br><br>
+        <a href="https://www.google.com/maps/place/FNI+ciudadela+Universitaria/@-17.9893347,-67.1354494,299m"
+        target="_blank" class="btn-mapa">
+        📍 Ver en Google Maps
+    </a>
+</section>
+</div>
+        <!-- WHATSAPP -->
+         <a href="https://wa.me/5917614218" target="_blank" class="whatsapp">📲</a>
+         <footer>
+            Hecho por Aquino Choqueticlla Oliver Fernando
+            Cursos DWF 1/2026
+        </footer>
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <script src="script.js"></script>
+    </body>
+</html>
